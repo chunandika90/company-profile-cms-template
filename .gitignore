@@ -1,0 +1,8 @@
+.env
+.env.*
+.deploy-secrets
+web/shared/config.php
+web/sessions/
+web/frontend/node_modules/
+.DS_Store
+__pycache__/

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./.deploy-secrets)",
+      "Read(./web/shared/config.php)"
+    ],
+    "ask": [
+      "Bash(python3 tools/deploy_cpanel.py:*)",
+      "Bash(python3 web/tools/deploy_cpanel.py:*)",
+      "Bash(git push:*)"
+    ]
+  }
+}

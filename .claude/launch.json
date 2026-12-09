@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "website",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "127.0.0.1:8080", "-t", "web/website", "web/website/router.php"],
+      "port": 8080
+    },
+    {
+      "name": "cms",
+      "runtimeExecutable": "php",
+      "runtimeArgs": ["-S", "127.0.0.1:8081", "-t", "web/cms", "web/cms/router.php"],
+      "port": 8081
+    }
+  ]
+}
