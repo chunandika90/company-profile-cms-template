@@ -1,4 +1,11 @@
 <h1>Dasbor</h1>
+<section class="card dash-office">
+<?= $figure ?>
+  <div>
+  <?= office_legend() ?>
+    <p class="muted">Tiap bagian kantor adalah satu bagian website. Klik untuk mengubah isinya.</p>
+  </div>
+</section>
 <?php // Versi PHP tampil tanpa JavaScript atau kalau API gagal; dasbor React menggantinya setelah data termuat. ?>
 <div id="dashboard" data-api="/api/dashboard">
   <p class="lead"><?= $data['filled'] ?> dari <?= $data['total'] ?> blok isi sudah diubah dari teks contoh.</p>

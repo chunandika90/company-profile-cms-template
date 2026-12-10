@@ -85,16 +85,22 @@ switch ($path) {
     case '/isi':
         $errors = [];
         $saved = false;
+        $changed = [];
         $values = content();
         if ($method === 'POST') {
-            $errors = save_content($_POST, (int) $user['id']);
+            $errors = save_content($_POST, (int) $user['id'], $changed);
             $saved = !$errors;
             $values = $errors ? array_merge($values, array_intersect_key($_POST, $values)) : content();
         }
-        cms_page('Isi website', cms_view('content', ['values' => $values, 'errors' => $errors, 'saved' => $saved]), $user);
+        $parts = [];
+        foreach (CONTENT_SCHEMA as $section => [, $fields]) {
+            foreach (array_keys($fields) as $key) if (in_array($key, $changed, true)) $parts[] = office_part($section, $key);
+        }
+        $figure = office_svg('cms', office_states(filled_keys()), array_unique($parts));
+        cms_page('Isi website', cms_view('content', ['values' => $values, 'errors' => $errors, 'saved' => $saved, 'figure' => $figure]), $user);
         break;
     case '/':
-        cms_page('Dasbor', cms_view('dashboard', ['data' => dashboard_data()]), $user);
+        cms_page('Dasbor', cms_view('dashboard', ['data' => dashboard_data(), 'figure' => office_svg('cms', office_states(filled_keys()))]), $user);
         break;
     default:
         send(404, 'Halaman tidak ditemukan.', ['Content-Type' => 'text/plain; charset=utf-8']);

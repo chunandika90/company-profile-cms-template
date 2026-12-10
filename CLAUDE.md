@@ -18,9 +18,9 @@ Baca `CLAUDE-BRAIN.md` sebelum kerja: cara kerja owner, aturan anti-slop, pola w
 
 | Path | Isi |
 |---|---|
-| `web/website/` | Website publik (docroot). `views/partials/office.php` = kantor garis isometrik, `assets/js/motion.js` = logo 3D WebGL + panel layanan |
+| `web/website/` | Website publik (docroot). `assets/js/motion.js` = logo 3D WebGL + panel layanan |
 | `web/cms/` | CMS (docroot terpisah): login, dasbor, form isi website, `GET /api/dashboard` |
-| `web/shared/` | Config, DB, auth, isi (`content.php`) |
+| `web/shared/` | Config, DB, auth, isi (`content.php`), gambar kantor untuk website dan CMS (`office.php`) |
 | `web/frontend/` | Dasbor CMS Vite + React. Build ke `web/cms/assets/build/` dan ikut di-commit |
 | `web/database/migrations/` | Migrasi SQL bernomor |
 | `web/tools/` | `migrate.php`, `create_admin.php`, `dev.sh`, `deploy_cpanel.py`, `install_server.php` |

@@ -47,8 +47,8 @@ function content(): array
     return $values;
 }
 
-// Mengembalikan daftar error per key; kalau kosong, semua nilai tersimpan.
-function save_content(array $input, int $userId): array
+// Mengembalikan daftar error per key; kalau kosong, semua nilai tersimpan dan $changed berisi key yang berubah.
+function save_content(array $input, int $userId, ?array &$changed = null): array
 {
     $fields = content_fields();
     $errors = [];
@@ -63,6 +63,7 @@ function save_content(array $input, int $userId): array
         elseif (mb_strlen($value) > 5000) $errors[$key] = "$label terlalu panjang.";
         else $clean[$key] = $value;
     }
+    $changed = [];
     if ($errors) return $errors;
 
     $current = content();

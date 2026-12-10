@@ -10,11 +10,11 @@ Status tiap variasi ditulis jujur:
 
 ## Pola yang membuat website dan CMS "nyambung"
 
-Satu partial PHP menggambar figurnya, dipanggil dari dua tempat. Sekarang website memanggil `view('partials/office')` tanpa parameter; rencananya partial itu pindah ke `web/shared/` dan menerima mode:
+Satu fungsi PHP di `web/shared/office.php` menggambar figurnya, dipanggil dari dua tempat:
 
 ```php
-view('partials/office', ['mode' => 'site']);  // website: bisa diklik, membuka panel
-view('partials/office', ['mode' => 'cms']);   // CMS: kecil di sisi form, ikut status isi
+office_svg();                                                   // website: dekoratif, motion.js menghubungkannya ke panel
+office_svg('cms', office_states(filled_keys()), $partsSaved);   // CMS: tiap benda tautan ke kolomnya, berwarna sesuai status
 ```
 
 Tiap bagian isi (`CONTENT_SCHEMA`) punya satu benda di figur. Hubungannya selalu tiga:
@@ -23,18 +23,20 @@ Tiap bagian isi (`CONTENT_SCHEMA`) punya satu benda di figur. Hubungannya selalu
 2. **Form CMS**: field yang sedang diedit menyalakan bendanya di figur kecil, jadi admin tahu teks itu muncul di mana.
 3. **Dasbor CMS**: benda yang isinya sudah lengkap berwarna penuh, yang masih default tampil garis putus-putus. Progres isi jadi gambar, bukan cuma angka.
 
-Saat disimpan, benda di figur CMS menjalankan gerak yang sama dengan di website (atap terangkat, lampu menyala) satu kali sebagai tanda tersimpan. Kalau `prefers-reduced-motion`, cukup ganti warna.
+Saat disimpan, benda yang berubah naik sedikit dan menyala warna pasir satu kali (1,1 dtk), lalu kembali ke warna statusnya. Kalau `prefers-reduced-motion`, gerak dan transisi jadi 0,01 ms, jadi yang terlihat hanya warna akhirnya.
 
-Yang sekarang sudah ada di template baru poin 1. Poin 2 dan 3 belum dibuat.
+Ketiganya sudah ada di template untuk variasi 1. `office.php` 5,2 KB (2,1 KB gzip), `cms.js` 1,2 KB (0,6 KB gzip), tanpa library.
 
 ## Variasi
 
 ### 1. Kantor isometrik — jasa, konsultan, agensi
 
-Status: **Ada di template** (`web/website/views/partials/office.php`).
+Status: **Ada di template** (`web/shared/office.php`).
 
-- Website: tiga ruang + atap. Panel layanan ↔ ruang: buka panel, ruangnya menyala dan atap terangkat.
-- CMS: tiap layanan di form = satu ruang. Dasbor: ruang yang judul dan deskripsinya sudah diisi berwarna.
+- Benda: papan nama = Umum, atap = Bagian atas, lantai = Tentang, ruang 01–03 = Layanan 1–3, pintu = Kontak.
+- Website: panel layanan ↔ ruang: buka panel, ruangnya menyala dan atap terangkat.
+- Form CMS: di CMS atap selalu terangkat supaya semua ruang terlihat. Kolom yang difokus menyalakan bendanya; klik benda membawa ke kolomnya.
+- Dasbor CMS: gambar yang sama dengan status lengkap / sebagian / masih teks contoh, tiap benda menaut ke form.
 - Tambahan yang masuk akal: jumlah ruang mengikuti jumlah layanan di CMS (sekarang tetap 3).
 
 ### 2. Gedung sekolah + halaman kegiatan — pendidikan, kursus, daycare
@@ -90,4 +92,4 @@ Per variasi yang sudah jadi, siapkan:
 - Satu kalimat masalah klien dan bagaimana figurnya menjawab (contoh: admin sekolah tidak tahu teks yang diedit muncul di mana → ruang menyala di figur CMS).
 - Nama klien dan data asli hanya kalau klien mengizinkan. Kalau tidak, pakai isi contoh dari template ini.
 
-Urutan yang paling murah untuk dibuat berikutnya: poin 2 dan 3 dari pola di atas (figur kecil di form CMS dan dasbor bergambar) untuk variasi 1, karena semua bagian lain sudah ada.
+Urutan yang paling murah untuk dibuat berikutnya: jumlah ruang mengikuti jumlah layanan di CMS (variasi 1), lalu memindahkan gedung sekolah (variasi 2) ke pola `office_svg()` yang sama.

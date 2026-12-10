@@ -62,14 +62,13 @@ a { color: var(--moss); }
 /* Kantor garis isometrik */
 .office { flex: 0 1 420px; perspective: 900px; }
 .office svg { display: block; width: 100%; height: auto; transition: transform 0.5s var(--ease); }
-.office polygon, .office polyline { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; transition: fill 0.35s ease; }
-.office .office-floor { fill: var(--white); stroke: var(--line); }
+.office polygon { stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; transition: fill 0.35s ease; }
 .office .is-top, .office .is-left { fill: var(--white); }
 .office .is-right { fill: var(--moss-soft); }
-.office .office-door { fill: none; }
+.office .office-floor polygon { stroke: var(--line); }
 .office text { font: 600 11px var(--font); fill: var(--ink); text-anchor: middle; opacity: 0; transition: opacity 0.35s ease; }
-.office-roof { transition: transform 0.6s var(--ease), opacity 0.6s var(--ease); }
-.office.is-open .office-roof { transform: translateY(-70px); opacity: 0.35; }
+.office-roof, .office-sign { transition: transform 0.6s var(--ease), opacity 0.6s var(--ease); }
+.office.is-open .office-roof, .office.is-open .office-sign { transform: translateY(-70px); opacity: 0.35; }
 .office.is-open text { opacity: 1; }
 .office.is-live .office-room { cursor: pointer; }
 .office-room.is-on .is-top { fill: var(--sand); }

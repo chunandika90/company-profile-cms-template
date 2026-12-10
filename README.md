@@ -4,6 +4,7 @@ Titik awal untuk website company profile dengan CMS, untuk cPanel shared hosting
 
 - Website publik PHP tanpa framework: logo 3D WebGL yang ikut kursor, dan panel layanan yang terhubung ke gambar kantor garis isometrik (atap terangkat, ruang menyala). Tanpa library JS: `motion.js` 8,2 KB (3,0 KB gzip).
 - CMS: login dengan rate limit dan CSRF, form isi website per bagian, audit log, dasbor React (Vite) dengan cadangan versi PHP.
+- Gambar kantor yang sama tampil di website dan CMS (`web/shared/office.php`): di form, kolom yang diedit menyalakan bagiannya; di dasbor, bagian yang sudah diisi berwarna dan yang masih teks contoh bergaris putus.
 - Deploy lewat cPanel UAPI: satu zip, ekstrak di server, installer sekali pakai untuk migrasi dan admin pertama.
 - Setup Claude Code siap pakai: `CLAUDE.md`, `.claude/settings.json`, `.claude/launch.json`, skill `unslop-ui`, dan `CLAUDE-BRAIN.md`.
 

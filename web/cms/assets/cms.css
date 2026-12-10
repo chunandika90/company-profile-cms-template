@@ -7,6 +7,9 @@
   --moss: #2f6f5e;
   --moss-soft: #e3efe9;
   --red: #b3372f;
+  --sand: #f1d9a6;
+  --sand-deep: #e2bf78;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --r: 8px;
 }
@@ -40,3 +43,44 @@ table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); }
 .recent { padding-left: 1.1rem; }
 .lead { font-size: 1.1rem; }
+
+/* Kantor: gambar yang sama dengan website. Berwarna = lengkap, garis putus = masih teks contoh. */
+.content-layout { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 1.5rem; align-items: start; }
+.content-aside { position: sticky; top: 1rem; font-size: 0.9rem; }
+.dash-office { display: flex; align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
+.dash-office .office { flex: 0 0 300px; }
+.office svg { display: block; width: 100%; height: auto; overflow: visible; }
+.office polygon { fill: var(--white); stroke: var(--muted); stroke-width: 1.1; stroke-linejoin: round; transition: fill 0.35s ease, stroke 0.35s ease; }
+.office text { font: 600 11px var(--font); fill: var(--ink); text-anchor: middle; pointer-events: none; }
+.office .is-empty polygon { stroke-dasharray: 4 3; }
+.office .is-partial polygon, .office .is-done polygon { stroke: var(--ink); }
+.office .is-done .is-top { fill: var(--moss-soft); }
+.office .is-done .is-left { fill: #eef5f1; }
+.office .is-done .is-right { fill: #c9e0d5; }
+.office .is-on polygon, .office a:hover polygon, .office a:focus-visible polygon { stroke: var(--ink); stroke-dasharray: none; }
+.office .is-on .is-top, .office a:hover .is-top, .office a:focus-visible .is-top { fill: var(--sand); }
+.office .is-on .is-left, .office a:hover .is-left, .office a:focus-visible .is-left { fill: #f8e9c9; }
+.office .is-on .is-right, .office a:hover .is-right, .office a:focus-visible .is-right { fill: var(--sand-deep); }
+.office a { outline: none; }
+.office.is-open .office-roof, .office.is-open .office-sign { transform: translateY(-70px); }
+.office .is-saved { animation: office-saved 1.1s var(--ease); }
+.office.is-open .office-roof.is-saved, .office.is-open .office-sign.is-saved { animation-name: office-saved-up; }
+.office .is-saved polygon { animation: office-saved-fill 1.1s ease; }
+@keyframes office-saved { 30% { transform: translateY(-8px); } }
+@keyframes office-saved-up { 30% { transform: translateY(-78px); } }
+@keyframes office-saved-fill { 0%, 40% { fill: var(--sand); } }
+.office-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; list-style: none; padding: 0; margin: 0.75rem 0 0.25rem; }
+.office-legend li { display: flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+.office-legend i { width: 14px; height: 10px; border: 1.1px solid var(--ink); border-radius: 2px; background: var(--white); }
+.office-legend i.is-done { background: var(--moss-soft); }
+.office-legend i.is-empty { border-style: dashed; border-color: var(--muted); }
+@media (max-width: 860px) {
+  .content-layout { grid-template-columns: 1fr; }
+  .content-aside { position: static; order: -1; }
+  .content-aside .office { max-width: 220px; }
+  .dash-office { flex-direction: column; align-items: stretch; }
+  .dash-office .office { flex-basis: auto; max-width: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

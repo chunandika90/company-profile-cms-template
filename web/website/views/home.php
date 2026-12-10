@@ -21,7 +21,7 @@
       </li>
 <?php endforeach ?>
     </ol>
-<?= view('partials/office') ?>
+<?= office_svg() ?>
   </div>
 </section>
 
