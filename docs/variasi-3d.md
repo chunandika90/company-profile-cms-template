@@ -1,0 +1,93 @@
+# Variasi website 3D interaktif + CMS yang nyambung
+
+Catatan ide untuk proyek berikutnya dan bahan portofolio. Semua variasi memakai resep yang sama dengan template ini (CLAUDE-BRAIN.md bagian 5): figur isometrik dihitung di PHP, WebGL mentah hanya untuk logo, CSS 3D untuk panel, tanpa library.
+
+Status tiap variasi ditulis jujur:
+
+- **Ada di template**: sudah jalan di repo ini.
+- **Pernah dibuat**: sudah jalan di proyek klien (sekolah), belum dipindah ke template.
+- **Ide**: belum dibuat sama sekali.
+
+## Pola yang membuat website dan CMS "nyambung"
+
+Satu partial PHP menggambar figurnya, dipanggil dari dua tempat. Sekarang website memanggil `view('partials/office')` tanpa parameter; rencananya partial itu pindah ke `web/shared/` dan menerima mode:
+
+```php
+view('partials/office', ['mode' => 'site']);  // website: bisa diklik, membuka panel
+view('partials/office', ['mode' => 'cms']);   // CMS: kecil di sisi form, ikut status isi
+```
+
+Tiap bagian isi (`CONTENT_SCHEMA`) punya satu benda di figur. Hubungannya selalu tiga:
+
+1. **Website**: menyorot atau mengklik benda membuka isinya, dan sebaliknya.
+2. **Form CMS**: field yang sedang diedit menyalakan bendanya di figur kecil, jadi admin tahu teks itu muncul di mana.
+3. **Dasbor CMS**: benda yang isinya sudah lengkap berwarna penuh, yang masih default tampil garis putus-putus. Progres isi jadi gambar, bukan cuma angka.
+
+Saat disimpan, benda di figur CMS menjalankan gerak yang sama dengan di website (atap terangkat, lampu menyala) satu kali sebagai tanda tersimpan. Kalau `prefers-reduced-motion`, cukup ganti warna.
+
+Yang sekarang sudah ada di template baru poin 1. Poin 2 dan 3 belum dibuat.
+
+## Variasi
+
+### 1. Kantor isometrik — jasa, konsultan, agensi
+
+Status: **Ada di template** (`web/website/views/partials/office.php`).
+
+- Website: tiga ruang + atap. Panel layanan ↔ ruang: buka panel, ruangnya menyala dan atap terangkat.
+- CMS: tiap layanan di form = satu ruang. Dasbor: ruang yang judul dan deskripsinya sudah diisi berwarna.
+- Tambahan yang masuk akal: jumlah ruang mengikuti jumlah layanan di CMS (sekarang tetap 3).
+
+### 2. Gedung sekolah + halaman kegiatan — pendidikan, kursus, daycare
+
+Status: **Pernah dibuat** (gedung 4 ruang per program, halaman dengan bendera, bus, kolam, panggung, pohon; ukuran di CLAUDE-BRAIN bagian 5).
+
+- Website: ruang per program, benda di halaman per jenis kegiatan galeri. Foto disorot → bendanya bergerak (bendera naik, bus jalan).
+- CMS: upload foto dengan kategori kegiatan → benda kategori itu muncul di halaman. Kategori tanpa foto tidak digambar.
+
+### 3. Rak toko — UMKM, retail, katalog produk
+
+Status: **Ide**.
+
+- Website: rak isometrik, satu rak per kategori, kotak di rak = produk. Klik kotak → kartu produk. Kotak yang disorot maju sedikit dari rak.
+- CMS: tambah produk → kotak baru masuk ke raknya. Produk ditandai habis → kotak jadi garis kosong. Dasbor: rak yang paling penuh dan paling kosong.
+- Perlu: tabel produk (belum ada di template, sekarang isi hanya blok teks).
+
+### 4. Jalur produksi — pabrik, katering, percetakan, logistik
+
+Status: **Ide**.
+
+- Website: konveyor isometrik dengan mesin per tahap. Barang bergerak dari tahap ke tahap saat bagian itu terlihat di layar; klik mesin → penjelasan tahap.
+- CMS: daftar tahap yang urutannya bisa digeser; urutan mesin di konveyor ikut. Tambah tahap = tambah mesin.
+- Reduced motion: barang diam di tiap tahap, tidak bergerak di konveyor.
+
+### 5. Blok kota per cabang — properti, franchise, klinik dengan banyak cabang
+
+Status: **Ide**.
+
+- Website: petak kota isometrik, satu gedung per cabang, tinggi gedung tetap (bukan data palsu). Klik gedung → alamat, jam buka, tombol peta.
+- CMS: tambah cabang → gedung "naik" dari tanah (tinggi 0 → penuh, 0,6 dtk). Cabang ditutup sementara → lampu jendela mati.
+
+### 6. Lini masa tangga — perusahaan dengan sejarah panjang, yayasan
+
+Status: **Ide** (tangga perkembangan di proyek sekolah bisa jadi dasarnya).
+
+- Website: anak tangga isometrik per tahun, logo 3D berdiri di anak tangga tahun yang dipilih dan pindah dengan easing saat tahun diklik.
+- CMS: tambah tahun → anak tangga baru di ujung. Dasbor: tahun tanpa foto ditandai.
+
+### 7. Meja kafe — restoran, kafe, bakery
+
+Status: **Ide**.
+
+- Website: denah kafe isometrik, meja = kategori menu (kopi, makanan, kue). Klik meja → menu kategori itu di atas meja. Jam buka dari CMS menyalakan atau mematikan lampu kafe sesuai jam sekarang.
+- CMS: menu per kategori, harga, tanda "habis hari ini" yang membuat piring di meja kosong.
+
+## Untuk portofolio
+
+Per variasi yang sudah jadi, siapkan:
+
+- Klip 10–15 detik: sorot panel → benda bergerak, lalu edit di CMS → website berubah. Rekam juga versi reduced motion, karena itu jarang ada di portofolio orang lain.
+- Angka yang diukur sendiri, bukan perkiraan: ukuran JS dan SVG (raw/gzip), jumlah request, tampil tanpa JavaScript atau tidak.
+- Satu kalimat masalah klien dan bagaimana figurnya menjawab (contoh: admin sekolah tidak tahu teks yang diedit muncul di mana → ruang menyala di figur CMS).
+- Nama klien dan data asli hanya kalau klien mengizinkan. Kalau tidak, pakai isi contoh dari template ini.
+
+Urutan yang paling murah untuk dibuat berikutnya: poin 2 dan 3 dari pola di atas (figur kecil di form CMS dan dasbor bergambar) untuk variasi 1, karena semua bagian lain sudah ada.
